@@ -1,0 +1,14 @@
+{"version": 0.6, "generator": "Overpass API (recorded sample)",
+ "elements": [
+  {"type": "node", "id": 1001, "lat": 22.5343, "lon": 113.9730,
+   "tags": {"tourism": "attraction", "name": "世界之窗", "name:en": "Window of the World",
+            "opening_hours": "09:00-22:30"}},
+  {"type": "way", "id": 1002, "center": {"lat": 22.5553, "lon": 114.0547},
+   "tags": {"leisure": "park", "name": "莲花山公园"}},
+  {"type": "node", "id": 1003, "lat": 22.5435, "lon": 114.0565,
+   "tags": {"tourism": "museum", "name": "深圳博物馆"}},
+  {"type": "node", "id": 1004, "lat": 22.5400, "lon": 114.0500,
+   "tags": {"tourism": "attraction"}},
+  {"type": "node", "id": 1005, "lat": 22.5343, "lon": 113.9730,
+   "tags": {"tourism": "attraction", "name": "世界之窗"}}
+ ]}

@@ -1,0 +1,6 @@
+{"version": 0.6, "elements": [
+  {"type": "node", "id": 2001, "lat": 22.5330, "lon": 114.0550,
+   "tags": {"amenity": "restaurant", "name": "润园四季椰子鸡", "cuisine": "chinese"}},
+  {"type": "node", "id": 2002, "lat": 22.5460, "lon": 114.0880,
+   "tags": {"amenity": "restaurant", "name": "蘩楼", "cuisine": "dim_sum;cantonese"}}
+]}
