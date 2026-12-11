@@ -1,0 +1,3 @@
+{"name":"广州智能旅游路线推荐","short_name":"广州行程","start_url":"/","display":"standalone",
+ "background_color":"#F7F3EA","theme_color":"#002FA7",
+ "icons":[{"src":"/static/icon.svg","sizes":"any","type":"image/svg+xml"}]}
