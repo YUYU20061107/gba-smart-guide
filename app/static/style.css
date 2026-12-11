@@ -31,3 +31,6 @@ textarea,input,select{width:100%;padding:9px;border:1px solid var(--line);border
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
 footer{padding:12px 22px;color:var(--muted);font-size:12px}
 @media(max-width:860px){main{grid-template-columns:1fr}#panel{max-height:none}#map{height:44vh}}
+.hint{font-size:12px;opacity:.75;margin:6px 0 0;line-height:1.5}
+#tipsBox{border-left:4px solid #C49002}
+.day-city{font-weight:700}

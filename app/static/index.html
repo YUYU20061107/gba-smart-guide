@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>广州智能旅游路线推荐系统</title>
+<title>大湾区智能导游</title>
 <meta name="theme-color" content="#002FA7">
 <link rel="manifest" href="/static/manifest.webmanifest">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -11,9 +11,9 @@
 </head>
 <body>
 <header>
-  <div class="brand"><span class="logo">穗</span>
-    <div><h1 data-i18n="title">广州智能旅游路线推荐</h1>
-    <p data-i18n="subtitle">大模型 × 高德/百度双地图 · Agent 原生</p></div>
+  <div class="brand"><span class="logo">湾</span>
+    <div><h1 data-i18n="title">大湾区智能旅行推荐</h1>
+    <p data-i18n="subtitle">粤港澳大湾区 9+2 · 大模型 × 高德/百度双地图 · Agent 原生</p></div>
   </div>
   <div class="head-actions">
     <span id="modeBadge" class="badge">…</span>
@@ -24,14 +24,19 @@
 <main>
   <aside id="panel">
     <section>
+      <h2 data-i18n="cities">城市（可多选联游）</h2>
+      <div id="cityChips" class="chips"></div>
+      <p class="hint" data-i18n="citiesHint">默认广州；多选即跨城联游，自动安排城际交通。含港澳时请先备好通行证与签注。</p>
+    </section>
+    <section>
       <h2 data-i18n="themes">主题路线（一键套用）</h2>
       <div id="themeGrid" class="chips"></div>
     </section>
     <section>
       <h2 data-i18n="query">说说你的需求</h2>
-      <textarea id="query" rows="3" placeholder="如：带孩子玩2天，预算1000，喜欢美食和夜景，不要太赶"></textarea>
+      <textarea id="query" rows="3" placeholder="如：广深珠玩4天，预算3000，喜欢美食和海滩，不要太赶"></textarea>
       <div class="grid2">
-        <label><span data-i18n="days">天数</span><input id="days" type="number" min="1" max="7" value="2"></label>
+        <label><span data-i18n="days">天数</span><input id="days" type="number" min="1" max="14" value="2"></label>
         <label><span data-i18n="budget">预算（元）</span><input id="budget" type="number" min="0" placeholder="不限"></label>
         <label><span data-i18n="rhythm">节奏</span>
           <select id="rhythm"><option value="relaxed">休闲</option>
@@ -56,6 +61,8 @@
     </section>
     <section id="resultMeta" hidden>
       <div id="weatherBox" class="card"></div>
+      <div id="tipsBox" class="card" hidden></div>
+      <div id="sourceBox" class="card"></div>
       <div id="narrativeBox" class="card"></div>
       <div id="budgetBox" class="card"></div>
       <div class="actions">
@@ -74,7 +81,7 @@
     <div id="timeline"></div>
   </section>
 </main>
-<footer data-i18n="footer">演示模式使用内置数据集；配置高德/百度 Key 后自动切换真实数据。百度底图为坐标转换近似对齐。</footer>
+<footer data-i18n="footer">数据实时采集：高德/百度 API（自备 Key）或 OpenStreetMap Overpass（免费）→ 本地缓存 → 种子兜底，来源与更新时间见行程卡。港澳门票/餐饮为本币标价，预算折算人民币；证件签注请自行办理，本系统只提示。</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/static/app.js"></script>
 </body>
