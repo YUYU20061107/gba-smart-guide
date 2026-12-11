@@ -25,14 +25,15 @@ START = (23.1187, 113.3216)
 
 # ---------- 数据集 ----------
 def test_dataset_size():
-    assert len(POIS) >= 40 and len(RESTAURANTS) >= 20
+    assert len(POIS) >= 90 and len(RESTAURANTS) >= 30  # 种子兜底集（正式数据实时采集）
 
 def test_poi_fields_complete():
-    for p in POIS:
-        assert p.name_en and p.metro and 22.5 < p.lat < 23.6 and 113.0 < p.lng < 113.7
+    for p in POIS:  # 大湾区范围：21.5-23.8N, 111.5-115.0E
+        assert p.name_en and p.metro and 21.5 < p.lat < 23.8 and 111.5 < p.lng < 115.0
+        assert p.city and p.city_code
 
 def test_themes_eight():
-    assert len(THEMES) == 8
+    assert len(THEMES) == 15  # 广州 8 + 大湾区 7
     ids = {p.id for p in POIS}
     for t in THEMES:
         assert set(t.poi_ids) <= ids
@@ -71,7 +72,7 @@ def test_plan_trip_structure():
     assert len(days) == 3
     for d in days:
         assert d.pois and d.timeline and len(d.polyline) == len(d.pois) + 1
-    assert budget.total == pytest.approx(budget.tickets + budget.transport + budget.meals, abs=0.2)
+    assert budget.total == pytest.approx(budget.tickets + budget.transport + budget.intercity + budget.meals, abs=0.2)
 
 def test_timeline_has_meal_and_restaurant():
     days, _ = plan_trip(POIS, Preferences(days=1, rhythm=Rhythm.intense))
@@ -184,8 +185,8 @@ def test_provider_forced_missing_key(monkeypatch):
 
 # ---------- 美食 / 活动 / 主题生成 ----------
 def test_nearest_restaurant():
-    r = nearest_restaurant(23.1166, 113.2388)  # 上下九
-    assert r.district == "荔湾区"
+    r = nearest_restaurant(23.1166, 113.2388, city_code="guangzhou")  # 上下九
+    assert r.city_code == "guangzhou"
 
 def test_events_calendar():
     assert any("广交会" in e for e in events_for_month(4))
@@ -205,7 +206,7 @@ def test_mcp_initialize_and_list():
     r = handle({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
     assert r["result"]["serverInfo"]["name"] == "guangzhou-smart-travel"
     r = handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
-    assert {t["name"] for t in r["result"]["tools"]} == {"plan_trip", "search_pois", "get_weather"}
+    assert {t["name"] for t in r["result"]["tools"]} == {"list_cities", "plan_trip", "search_pois", "get_weather", "refresh_city", "data_status"}
 
 def test_mcp_call_plan():
     r = handle({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
@@ -221,7 +222,7 @@ def test_mcp_unknown_tool():
 def test_cli_plan_markdown(capsys):
     assert cli_main(["plan", "--days", "2", "--interests", "美食,历史"]) == 0
     out = capsys.readouterr().out
-    assert "广州智能旅游行程" in out and "预算合计" in out
+    assert "大湾区智能旅游行程" in out and "预算合计" in out
 
 def test_cli_themes(capsys):
     assert cli_main(["themes"]) == 0
@@ -229,4 +230,4 @@ def test_cli_themes(capsys):
 
 def test_render_markdown():
     md = render_markdown(tool_plan_trip(days=1))
-    assert md.startswith("# 广州智能旅游行程")
+    assert md.startswith("# 大湾区智能旅游行程")
